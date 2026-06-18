@@ -1,42 +1,42 @@
 ---
-title: Window for working with a group of elements and their quantity
+title: Window for Working with a Group of Elements and Their Quantity
 layout: default
 ---
 
-In API version V7Preview6, a new window was added to make it easier to work with the quantity of a group of elements
+In API version V7Preview6, a new window was added for the convenience of working with the quantity of a certain group of elements
 [`IViewManager.ShowQuantityChangerPopup`](https://syrve.github.io/front.api.sdk/v7/html/M_Resto_Front_Api_UI_IViewManager_ShowQuantityChangerPopup.htm).
 
 ![quantity-changer-popup-1](../../../img/viewmanager/quantity-changer-popup-1.PNG)
 
-The method accepts
+The method takes
 
-- `string title` — window title,
-- `string text` — text with description,
-- `int minimalQuantity` — total minimum possible number for the group,
-- `int maximalQuantity` — total maximum possible number for the group,
-- `IReadOnlyCollection<(string name, int quantity, int minimalQuantity, int maximalQuantity)> items` — the list of elements itself.
+- `string title` — the title of the window,
+- `string text` — the description text,
+- `int minimalQuantity` — the overall minimum possible quantity for the group,
+- `int maximalQuantity` — the overall maximum possible quantity for the group,
+- `IReadOnlyCollection<(string name, int quantity, int minimalQuantity, int maximalQuantity)> items` — the list of elements.
 
 Each element is
 
-- `string name` — his name,
-- `int quantity` — current item quantity,
-- `int minimalQuantity` — minimum possible number of element,
-- `int maximalQuantity` — maximum possible number of element.
+- `string name` — its name,
+- `int quantity` — the current quantity of the element,
+- `int minimalQuantity` — the minimum possible quantity of the element,
+- `int maximalQuantity` — the maximum possible quantity of the element.
 
-As a result, the method returns a list `IReadOnlyCollection<int>`, which contains the number of each element in the order corresponding to the order in the received argument `items`.
+As a result, the method returns a list `IReadOnlyCollection<int>`, which contains the quantity of each element in the order corresponding to the order in the input argument `items`.
 
-The `+` and `-` buttons allow you to increase or decrease the number of elements by one.
-The central area of ​​the element with its name is also clickable and allows you to open a digital popup for advanced editing of the quantity of the selected element.
-To the right of the name is the current quantity of the element.
+The `+` and `-` buttons allow you to increase or decrease the quantity of the element by one.
+The central area of the element with its name is also clickable and allows you to open a numeric popup for extended editing of the quantity of the selected element.
+To the right of the name, the current quantity of the element is indicated.
 
 ![quantity-changer-popup-3](../../../img/viewmanager/quantity-changer-popup-3.PNG)
 
-In the case where the minimum possible quantity of each element is zero,
+In cases where the minimum possible quantity of each element is zero,
 the maximum possible quantity of each element is equal to the maximum possible quantity for the group,
 the current quantity of one of the elements is equal to the maximum possible quantity for the group,
-and the current number of remaining elements is zero,
-clicking on the central area of ​​the remaining elements does not open the digital popup,
-a completely transfers the quantity of the previously selected element to the current element.
+and the current quantity of the other elements is zero,
+clicking on the central area of the other elements does not open the numeric popup,
+but completely transfers the quantity of the previously selected element to the current element.
 
 ![quantity-changer-popup-2](../../../img/viewmanager/quantity-changer-popup-2.PNG)
 

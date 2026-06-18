@@ -1,6 +1,7 @@
 ---
-title: An ActivityType field has been added to the CreateReserve and CreateBanquet methods, allowing you to add a description of the event type in text form
+title: The CreateReserve and CreateBanquet methods have been updated with the ActivityType field, allowing for the addition of event type descriptions in text form
 layout: default
+tags: v8
 ---
 
-In API V8 in methods [`CreateReserve`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_Editors_IEditSession_CreateReserve.htm) and [`CreateBanquet`](https://syrve.github.io/front.api.sdk/v8/html/Overload_Resto_Front_Api_Editors_IEditSession_CreateBanquet.htm) added the ActivityType field, which allows you to specify a description of the type of upcoming event in free form, for example, “Wedding”, “Birthday”, etc.
+In the V8 API, the [`CreateReserve`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_Editors_IEditSession_CreateReserve.htm) and [`CreateBanquet`](https://syrve.github.io/front.api.sdk/v8/html/Overload_Resto_Front_Api_Editors_IEditSession_CreateBanquet.htm) methods have been updated with the ActivityType field, which allows for the specification of a description of the upcoming event in free text, such as "Wedding", "Birthday", etc.

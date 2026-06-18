@@ -1,6 +1,7 @@
 ---
-title: Dishes removed before printing
+title: Removed Items for Printing
 layout: default
+tags: v8preview6 v8
 ---
 
-In API V8Preview6, a list [`RemovedItems`](https://syrve.github.io/front.api.sdk/v8/html/P_Resto_Front_Api_Data_Orders_IOrder_RemovedItems.htm) was added to the order information. This list contains a list of dishes that were removed from the order without printing. The API interface was set for these dishes [`IRemovedOrderItem`](https://syrve.github.io/front.api.sdk/v8/html/T_Resto_Front_Api_Data_Orders_IRemovedOrderItem.htm).
+In the V8Preview6 API, the order information has been updated to include the [`RemovedItems`](https://syrve.github.io/front.api.sdk/v8/html/P_Resto_Front_Api_Data_Orders_IOrder_RemovedItems.htm) list. This list contains the items that were removed from the order without printing. For these items, the API interface [`IRemovedOrderItem`](https://syrve.github.io/front.api.sdk/v8/html/T_Resto_Front_Api_Data_Orders_IRemovedOrderItem.htm) has been implemented.

@@ -1,7 +1,8 @@
 ---
-title: Refund of payments made
+title: Refund of Processed Payments
 layout: default
+tags: v8preview7 v8
 ---
 
-Starting with API V8PreviewV7, it became possible to return completed payments and prepayments using the [`IOperationService.UnprocessPayment`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_UnprocessPayment.htm). 
-This may be required for scenarios where payment has been initiated but the fiscal receipt has not been printed. Or when payment was made using the method [`IOperationService.ProcessPrepay`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_ProcessPrepay.htm) earlier, but now it needs to be returned.
+Starting from API V8PreviewV7, it became possible to refund processed payments and prepayments using the method [`IOperationService.UnprocessPayment`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_UnprocessPayment.htm).
+This may be necessary for scenarios where the payment was initiated, but the fiscal receipt was not printed. Or when the payment was processed using the method [`IOperationService.ProcessPrepay`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_ProcessPrepay.htm) earlier, but now it needs to be refunded.

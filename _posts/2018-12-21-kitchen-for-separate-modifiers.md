@@ -1,0 +1,5 @@
+---
+title: Added Preparation Locations for Modifiers
+layout: default
+---
+For [modifiers](https://syrve.github.io/front.api.sdk/v6/html/T_Resto_Front_Api_Data_Orders_IOrderModifierItem.htm), a new attribute [`IsSeparate`](https://syrve.github.io/front.api.sdk/v6/html/P_Resto_Front_Api_Data_Orders_IOrderModifierItem_IsSeparate.htm) has been added to indicate whether they are prepared separately from their dishes, as well as a link [`Kitchen`](https://syrve.github.io/front.api.sdk/v6/html/P_Resto_Front_Api_Data_Orders_IOrderModifierItem_Kitchen.htm) to the section where the modifier is prepared. The latter is particularly interesting for modifiers that are prepared separately, because if the modifier is prepared together with a [dish](https://syrve.github.io/front.api.sdk/v6/html/T_Resto_Front_Api_Data_Orders_IOrderCookingItem.htm), the preparation location can be obtained from the dish ([`Kitchen`](https://syrve.github.io/front.api.sdk/v6/html/P_Resto_Front_Api_Data_Orders_IOrderCookingItem_Kitchen.htm)).

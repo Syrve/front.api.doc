@@ -1,11 +1,12 @@
 ---
-title: Added the ability to select a food printer
+title: Added the ability to select a dish printer
 layout: default
+tags: v8
 ---
 
-Starting with API V8, it became possible to get a dish printer.
+Starting from API V8, it is now possible to obtain a dish printer.
 
-The food printer can be obtained through [`IOperationService`](https://syrve.github.io/front.api.sdk/v8/html/T_Resto_Front_Api_IOperationService.htm), using method [`TryGetDishPrinter`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_TryGetDishPrinter.htm).
+The dish printer can be obtained through [`IOperationService`](https://syrve.github.io/front.api.sdk/v8/html/T_Resto_Front_Api_IOperationService.htm) using the method [`TryGetDishPrinter`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_TryGetDishPrinter.htm).
 
-For each department ([`IRestaurantSection`](https://syrve.github.io/front.api.sdk/v8/html/T_Resto_Front_Api_Data_Organization_Sections_IRestaurantSection.htm) you can get your own separate food printer. 
-If you do not specify the department for which you want to get a dish printer, then an attempt will be made to get a dish printer for the restaurant department's table by default.
+For each section ([`IRestaurantSection`](https://syrve.github.io/front.api.sdk/v8/html/T_Resto_Front_Api_Data_Organization_Sections_IRestaurantSection.htm)), you can obtain a separate dish printer.
+If no section is specified for which to obtain the dish printer, an attempt will be made to get the dish printer for the default restaurant table section.

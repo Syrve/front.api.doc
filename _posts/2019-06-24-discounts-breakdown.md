@@ -1,0 +1,5 @@
+---
+title: Added Discount Details by Dishes
+layout: default
+---
+Starting from V6/V6Preview5, discount details by dishes are available. The method [`GetOrderAppliedDiscounts`](https://syrve.github.io/front.api.sdk/v6/html/M_Resto_Front_Api_IOperationService_GetOrderAppliedDiscounts.htm) returns the results of discount applications ([`AppliedDiscountItem`](https://syrve.github.io/front.api.sdk/v6/html/T_Resto_Front_Api_Data_Orders_IAppliedDiscountItem.htm)), where for each discount you can get both the total amount of that discount for the entire order ([`DiscountSum`](https://syrve.github.io/front.api.sdk/v6/html/P_Resto_Front_Api_Data_Orders_IAppliedDiscountItem_DiscountSum.htm)) and the breakdown by order items ([`DiscountSumByOrderItemId`](https://syrve.github.io/front.api.sdk/v6/html/P_Resto_Front_Api_Data_Orders_IAppliedDiscountItem_DiscountSumByOrderItemId.htm)). A general description of discounts and surcharges can be found in [a separate article]({{ site.baseurl }}/v6/en/Discounts).

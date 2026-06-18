@@ -1,49 +1,49 @@
 ---
-title: Update in methods for obtaining a list of orders, deliveries, reserves and banquets
+title: Update on Methods for Retrieving Lists of Orders, Deliveries, Reserves, and Banquets
 layout: default
 ---
 
-In API V7, we have made changes to the methods for obtaining a list of orders, deliveries, reservations and banquets. Including methods for obtaining entity data from a known revision.
+In API version V7, we made changes to the methods for retrieving lists of orders, deliveries, reserves, and banquets. This includes changes to the methods for retrieving entity data by known revision.
 
 
-Getting a complete list of all entities:
+Retrieving the complete list of all entities:
 
-- The method for receiving reservations/banquets has not changed —
+- The method for retrieving the list of reserves / banquets has not changed —
 [`GetReserves`](https://syrve.github.io/front.api.sdk/v7/html/M_Resto_Front_Api_IOperationService_GetReserves.htm),
 which returns them in any
 [status](https://syrve.github.io/front.api.sdk/v7/html/T_Resto_Front_Api_Data_Brd_ReserveStatus.htm);
-- The method for obtaining a general list of orders (regular and delivery) has changed —
+- The method for retrieving the general list of orders (regular and delivery) has changed —
 [`GetOrders`](https://syrve.github.io/front.api.sdk/v7/html/M_Resto_Front_Api_IOperationService_GetOrders.htm),
 which now has optional parameters:
-	- `includeDeleted` — include orders in the result
+	- `includeDeleted` — include in the result orders in
 [status](https://syrve.github.io/front.api.sdk/v7/html/T_Resto_Front_Api_Data_Orders_OrderStatus.htm)
-`Deleted`, which were not included before;
-	- `excludeDeliveryOrders` — exclude delivery orders from the results.
-- The method for obtaining a list of delivery orders has changed (separate from regular ones) —
+`Deleted`, which were previously not included;
+	- `excludeDeliveryOrders` — exclude delivery orders from the result.
+- The method for retrieving the list of delivery orders (separately from regular ones) has changed —
 [`GetDeliveryOrders`](https://syrve.github.io/front.api.sdk/v7/html/M_Resto_Front_Api_IOperationService_GetDeliveryOrders.htm),
-which has an optional parameter:
-	- `includeDeleted` — include uncanceled deliveries in the results
+which now has an optional parameter:
+	- `includeDeleted` — include in the result non-cancelled deliveries
 ([delivery status](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_Data_Orders_IDeliveryOrder_DeliveryStatus.htm) != `Cancelled`) and their orders in
 [status](https://syrve.github.io/front.api.sdk/v7/html/T_Resto_Front_Api_Data_Orders_OrderStatus.htm)
-`Deleted`, which were previously enabled by default.
+`Deleted`, which were previously included by default.
 
-The principle of obtaining entities by revision has changed.
-Previously, you could only get delivery orders and only a list of objects.
-The fact is that in addition to deleted orders in the `Deleted` status, there are also irrevocably deleted orders, of which only `id` remains and only at the Main Terminal.
-Such permanently deleted orders are obtained by dividing the order by 2FR.
-Now, when retrieving entities from a known revision, an object
-[`ChangedEntities<T>`](https://syrve.github.io/front.api.sdk/v7/html/T_Resto_Front_Api_Data_Common_ChangedEntities_1.htm)  is returned,
-which includes [list of changed entities](https://syrve.github.io/front.api.sdk/v7/html/F_Resto_Front_Api_Data_Common_ChangedEntities_1_Entities.htm)
-and [maximum revision](https://syrve.github.io/front.api.sdk/v7/html/F_Resto_Front_Api_Data_Common_ChangedEntities_1_RevisionTo.htm) entities from the list.
+The principle of retrieving entities by revision has changed.
+Previously, it was only possible to retrieve delivery orders and only a list of objects.
+The thing is, besides deleted orders in the `Deleted` status, there are also irreversibly deleted orders, of which only the `id` remains and only on the Main terminal.
+Such irreversibly deleted orders occur when splitting an order into 2FR.
+Now, when retrieving entities by known revision, an object
+[`ChangedEntities<T>`](https://syrve.github.io/front.api.sdk/v7/html/T_Resto_Front_Api_Data_Common_ChangedEntities_1.htm)
+is returned, which contains a [list of changed entities](https://syrve.github.io/front.api.sdk/v7/html/F_Resto_Front_Api_Data_Common_ChangedEntities_1_Entities.htm)
+and the [maximum revision](https://syrve.github.io/front.api.sdk/v7/html/F_Resto_Front_Api_Data_Common_ChangedEntities_1_RevisionTo.htm) of the entities in the list.
 The changed entity itself
 [`ChangedEntity<T>`](https://syrve.github.io/front.api.sdk/v7/html/T_Resto_Front_Api_Data_Common_ChangedEntity_1.htm)
-— this is the `id` and the object if this object has not been permanently deleted.
+is the `id` and the object, if this object has not been irreversibly deleted.
 
 Retrieving changed entities by known revision:
 
 - [`GetChangedOrders`](https://syrve.github.io/front.api.sdk/v7/html/M_Resto_Front_Api_IOperationService_GetChangedOrders.htm)
-— receiving modified orders;
+— retrieving changed orders;
 - [`GetChangedDeliveryOrders`](https://syrve.github.io/front.api.sdk/v7/html/M_Resto_Front_Api_IOperationService_GetChangedDeliveryOrders.htm)
-— receiving modified deliveries;
+— retrieving changed deliveries;
 - [`GetChangedReserves`](https://syrve.github.io/front.api.sdk/v7/html/M_Resto_Front_Api_IOperationService_GetChangedReserves.htm)
-— receiving modified reservations/banquets.
+— retrieving changed reserves / banquets.

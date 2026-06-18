@@ -1,14 +1,15 @@
 ---
-title: Teams of waiters 
+title: Waiter Teams
 layout: default
+tags: v8preview2 v8
 ---
 
-API V8Preview2 now has the ability to work with teams of waiters.
+The V8Preview2 API has introduced the ability to work with waiter teams.
 
-The waiter brigade interface has been added [`IWaiterTeam`](https://syrve.github.io/front.api.sdk/v8/html/T_Resto_Front_Api_Data_Device_IWaiterTeam.htm).
+A waiter team interface [`IWaiterTeam`](https://syrve.github.io/front.api.sdk/v8/html/T_Resto_Front_Api_Data_Device_IWaiterTeam.htm) has been added.
 
-Methods have also become available in the API [`GetWaiterTeams`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_GetWaiterTeams.htm), 
-which makes it possible to obtain a list of all brigades, and [`TryGetWaiterTeamForUser`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_TryGetWaiterTeamForUser.htm), 
-allowing you to get the team to which the employee is assigned.
+The API also now includes methods [`GetWaiterTeams`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_GetWaiterTeams.htm),
+which allows you to retrieve a list of all teams, and [`TryGetWaiterTeamForUser`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_TryGetWaiterTeamForUser.htm),
+which allows you to get the team to which an employee is assigned.
 
-More details about the functioning of waiter teams in [`documentation`](https://en.syrve.help/articles/#!releasenotes/2022-summer/a/h2_442097477).
+More details on the functioning of waiter teams can be found in the [`documentation`](https://en.syrve.help/articles/releasenotes/2022-summer/a/h2_442097477).

@@ -1,5 +1,5 @@
 ---
-title: The IsBanquet property has been added to IReserve to indicate whether the reserve is a banquet.
+title: The IsBanquet property has been added to IReserve - an indicator of whether the reservation is a banquet.
 layout: default
 tags: v8
 ---

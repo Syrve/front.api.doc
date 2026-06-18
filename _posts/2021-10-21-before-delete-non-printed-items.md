@@ -1,38 +1,38 @@
 ---
-title: Notification of deletion of unprinted dishes and current user
+title: Notification of Deletion of Non-Printed Items and Current User
 layout: default
 ---
 
-In API V7 we added a notification about deleting unprinted dishes
+In API version V7, we added a notification for the deletion of non-printed items
 [`BeforeDeleteNonPrintedItems`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_INotificationService_BeforeDeleteNonPrintedItems.htm),
-and also forwarded the current user responsible for the operation being performed to some events.
+and also passed the current user responsible for the operation being performed into certain events.
 
-Removal of unprinted dishes can be interrupted by throwing `OperationCanceledException` in the handler.
-A notification is generated both when you try to delete a dish from the Syrve POS UI, and when you try to delete it from the API.
+The deletion of non-printed items can be interrupted by throwing `OperationCanceledException` in the handler.
+The notification is generated both when attempting to delete an item from the SyrveFront UI and when attempting to delete via the API.
 
-Notifications and methods that began to accept the input of the current
-[user](https://syrve.github.io/front.api.sdk/v7/html/T_Resto_Front_Api_Data_Security_IUser.htm),
-performing a particular operation:
+Notifications and methods that now accept the current
+[user](https://syrve.github.io/front.api.sdk/v7/html/T_Resto_Front_Api_Data_Security_IUser.htm)
+performing a specific operation:
 
 - [`BeforeOrderBill`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_INotificationService_BeforeOrderBill.htm)
-— bill of lading, printing a duplicate bill of the order;
+— pre-check, printing a duplicate of the order pre-check;
 - [`OrderBillCancelled`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_INotificationService_OrderBillCancelled.htm)
-— cancellation of pre-check order;
+— cancellation of the order pre-check;
 - [`BeforeDeleteOrder`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_INotificationService_BeforeDeleteOrder.htm)
-— deleting an order;
+— deletion of the order;
 - [`OrderSplittedByCashRegisters`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_INotificationService_OrderSplittedByCashRegisters.htm)
-— division of an order into several cash ragisters;
+— splitting the order into several cash registers;
 - [`OrderStorned`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_INotificationService_OrderStorned.htm)
-— order cancellation;
+— cancellation of the order;
 - [`BeforeDeletePrintedItems`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_INotificationService_BeforeDeletePrintedItems.htm)
-— deleting printed dishes in an order;
+— deletion of printed items in the order;
 - [`BeforeDeleteNonPrintedItems`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_INotificationService_BeforeDeleteNonPrintedItems.htm)
-— deleting unprinted dishes in an order;
+— deletion of non-printed items in the order;
 - [`ICashRegister.DoZReport`](https://syrve.github.io/front.api.sdk/v7/html/M_Resto_Front_Api_Devices_ICashRegister_DoZReport.htm)
-— printing a Z-report during the closing of a cash register shift on a plug-in cash register;
+— printing the Z-report during the closing of the cash shift on the plugin cash register;
 - [`ICashRegister.DoXReport`](https://syrve.github.io/front.api.sdk/v7/html/M_Resto_Front_Api_Devices_ICashRegister_DoXReport.htm)
-— printing X-report on a plug-in cash register;
+— printing the X-report on the plugin cash register;
 - [`ICashRegister.DoOpenSession`](https://syrve.github.io/front.api.sdk/v7/html/M_Resto_Front_Api_Devices_ICashRegister_DoOpenSession.htm)
-— opening a cash register shift on a plug-in cash register;
+— opening a cash shift on the plugin cash register;
 - [`ICashRegister.OpenDrawer`](https://syrve.github.io/front.api.sdk/v7/html/M_Resto_Front_Api_Devices_ICashRegister_OpenDrawer.htm)
-- opening the cash drawer on a plug-in cash register.
+— opening the cash drawer on the plugin cash register.

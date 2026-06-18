@@ -1,12 +1,12 @@
 ---
-title: Added notification about opening and closing personal shifts of users
+title: Added Notification for Opening and Closing User Personal Sessions
 layout: default
 ---
 
-Since V7Preview2 a notification has been added [`UserSessionChanged`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_INotificationService_UserSessionChanged.htm), that makes it convenient to track property changes [`IUser.IsSessionOpen`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_Data_Security_IUser_IsSessionOpen.htm).
+Starting from V7Preview2, a notification [`UserSessionChanged`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_INotificationService_UserSessionChanged.htm) has been added, which makes it easy to track changes to the property [`IUser.IsSessionOpen`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_Data_Security_IUser_IsSessionOpen.htm).
 
-In some scenarios, personal shifts may open or close for a group of users at once, so the notification will contain a list of users whose personal shift has opened or closed, and the list may simultaneously include those whose personal shift has just opened and those who who has just closed.
+In some scenarios, personal sessions can be opened or closed simultaneously for a group of users, so the notification will contain a list of users whose personal session has been opened or closed, and the list may include both those whose personal session has just been opened and those whose personal session has just been closed.
 
-In previous versions of the API, you had to use a more general notification to track personal shifts [`UserChanged`](https://syrve.github.io/front.api.sdk/v6/html/P_Resto_Front_Api_INotificationService_UserChanged.htm), it, as before, is triggered by any user change, including opening and closing a personal shift.
+In previous versions of the API, tracking personal sessions required using a more general notification [`UserChanged`](https://syrve.github.io/front.api.sdk/v6/html/P_Resto_Front_Api_INotificationService_UserChanged.htm), which, as before, is triggered by any change to the user, including the opening and closing of personal sessions.
 
-By the way, the plugin can not only monitor personal changes of users, but also [manage]({{ site.baseurl }}/2019/12/27/open-close-personal-sessions.html) them.
+By the way, the plugin can not only monitor user personal sessions but also [manage]({{ site.baseurl }}/2019/12/27/open-close-personal-sessions.html) them.

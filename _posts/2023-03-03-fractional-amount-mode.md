@@ -1,14 +1,15 @@
 ---
-title: Improvements for fractional quantities of goods
+title: Enhancements for Fractional Quantity of Goods
 layout: default
+tags: v8
 ---
 
-Added the ability to obtain settings related to weighted goods.
+The ability to obtain settings related to weighted goods has been added.
 
-A new feature has been added to the product
+A new property has been added to the product
 [`IProduct.UseBalanceForSell`](https://syrve.github.io/front.api.sdk/v8/html/P_Resto_Front_Api_Data_Assortment_IProduct_UseBalanceForSell.htm),
-which shows whether this product is available for sale by weight.
+which indicates whether the sale of this product by weight is available.
 
-A new feature has been added to the restaurant
+A new property has been added to the restaurant
 [`IRestaurant.FractionalAmountMode`](https://syrve.github.io/front.api.sdk/v8/html/P_Resto_Front_Api_Data_Organization_IRestaurant_FractionalProductAmountMode.htm),
-which displays the setting of a retail establishment: entering a fractional quantity of goods.
+which displays the setting of the trading enterprise: input of fractional quantities of goods.

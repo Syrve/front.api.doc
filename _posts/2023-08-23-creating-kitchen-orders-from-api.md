@@ -1,15 +1,15 @@
 ---
-title: Creating kitchen orders from the API
+title: Creating Kitchen Orders from API
 layout: default
+tags: v8preview7 v8
 ---
 
-A method has been added to the V8Preview7 API [`CreateKitchenOrder`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_CreateKitchenOrder.htm), that allows you to create a kitchen order via the API.
+In the API V8Preview7, the method [`CreateKitchenOrder`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_CreateKitchenOrder.htm) was added, which allows creating a kitchen order through the API.
 
-This kitchen order will not contain a "waiter part", so all fiscal transactions must be carried out through external systems.
+This kitchen order will not contain the "waiter part," so all fiscal operations must be conducted through external systems.
 
-[`CreateKitchenOrder`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_CreateKitchenOrder.htm) allows you to create an empty kitchen order. This can be useful for cases where you need to transfer external data between points ([`AddOrUpdateKitchenOrderExternalData`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_AddOrUpdateKitchenOrderExternalData.htm), [`TryGetKitchenOrderExternalDataByKey`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_TryGetKitchenOrderExternalDataByKey.htm)).
+[`CreateKitchenOrder`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_CreateKitchenOrder.htm) allows creating an empty kitchen order. This can be useful for cases when it is necessary to transfer external data between points ([`AddOrUpdateKitchenOrderExternalData`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_AddOrUpdateKitchenOrderExternalData.htm), [`TryGetKitchenOrderExternalDataByKey`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_TryGetKitchenOrderExternalDataByKey.htm)).
 
-You cannot add dishes to kitchen orders created via the API. However, such a kitchen order can be cleared of all dishes. A method has been added for this purpose [`DeleteKitchenOrderItems`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_DeleteKitchenOrderItems.htm). This method only works for orders created via the API.
+Dishes cannot be added to kitchen orders created through the API. However, such a kitchen order can be cleared of all dishes. For this purpose, the method [`DeleteKitchenOrderItems`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_DeleteKitchenOrderItems.htm) was added. This method works only for orders created through the API.
 
-Also, to make it easier to distinguish whether this is a standard kitchen order or created through [`CreateKitchenOrder`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_CreateKitchenOrder.htm) in [`IKitchenOrder`](https://syrve.github.io/front.api.sdk/v8/html/T_Resto_Front_Api_Data_Kitchen_IKitchenOrder.htm) field has been added [`IsExternal`](https://syrve.github.io/front.api.sdk/v8/html/P_Resto_Front_Api_Data_Kitchen_IKitchenOrder_IsExternal.htm).
-
+Also, to make it easier to distinguish whether this is a standard kitchen order or one created through [`CreateKitchenOrder`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_CreateKitchenOrder.htm), a field [`IsExternal`](https://syrve.github.io/front.api.sdk/v8/html/P_Resto_Front_Api_Data_Kitchen_IKitchenOrder_IsExternal.htm) was added to [`IKitchenOrder`](https://syrve.github.io/front.api.sdk/v8/html/T_Resto_Front_Api_Data_Kitchen_IKitchenOrder.htm).

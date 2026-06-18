@@ -1,8 +1,8 @@
 ---
-title: A link to the department to which the table belongs has been added to the ITable interface
+title: The ITable interface has been updated with a link to the restaurant section it belongs to
 layout: default
 ---
 
-To the interface [`ITable`](https://syrve.github.io/front.api.sdk/v7/html/T_Resto_Front_Api_Data_Organization_Sections_ITable.htm) added a property [`RestaurantSection`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_Data_Organization_Sections_ITable_RestaurantSection.htm), that returns a link to the restaurant branch. 
+The [`ITable`](https://syrve.github.io/front.api.sdk/v7/html/T_Resto_Front_Api_Data_Organization_Sections_ITable.htm) interface has been updated with the [`RestaurantSection`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_Data_Organization_Sections_ITable_RestaurantSection.htm) property, which returns a link to the restaurant section.
 
-Previously, in order to find the branch of the restaurant to which the table belongs, it was necessary to request all branches using the method [`GetTerminalsGroupRestaurantSections`](https://syrve.github.io/front.api.sdk/v7/html/M_Resto_Front_Api_IOperationService_GetTerminalsGroupRestaurantSections.htm) and, by going through the tables in each department, find the desired one.
+Previously, to find the restaurant section to which a table belongs, it was necessary to request all sections through the [`GetTerminalsGroupRestaurantSections`](https://syrve.github.io/front.api.sdk/v7/html/M_Resto_Front_Api_IOperationService_GetTerminalsGroupRestaurantSections.htm) method and, by iterating through the tables in each section, find the desired one.

@@ -1,24 +1,24 @@
 ---
-title: Pay for your order at the current cash register
+title: Order Payment at the Current Terminal
 layout: default
+tags: v8
 ---
 
-Previously, orders from the API could only be paid at the main terminal.
-In this case, the main terminal had to be a cash register (with a connected cash registrar).
-In one of the [previous versions]({{ site.baseurl }}/2020/12/23/terminals-group-changes.html)
-we made an attempt to get rid of the term “Main Cash Desk” by decoupling the main terminal from the point of sale and, as a result, from the fiscal registrar.
-API V8 took the next step by allowing payment for the order on the local terminal.
+Previously, orders could only be paid through the main terminal via the API.
+The main terminal had to be a cash register (with a connected fiscal printer).
+In one of the [previous versions]({{ site.baseurl }}/2020/12/23/terminals-group-changes.html),
+we attempted to eliminate the term "Main Cash Register," decoupling the main terminal from the point of sale and, consequently, from the fiscal printer.
+In API V8, we took the next step by allowing order payments at the local terminal.
 
 
-In methods[`PayOrder`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_PayOrder.htm)
-and [`PayOrderAndPayOutOnUser`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_PayOrderAndPayOutOnUser.htm)
-a new argument `isPaymentLocal` has been added, which depends on
-will the order be paid at the local fiscal registrar,
-or it will be paid at the fiscal registrar of the main terminal.
+In the methods [`PayOrder`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_PayOrder.htm)
+and [`PayOrderAndPayOutOnUser`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_PayOrderAndPayOutOnUser.htm),
+a new argument `isPaymentLocal` was added, which determines whether the order will be paid at the local fiscal printer
+or at the fiscal printer of the main terminal.
 
-Let us remind you that payment for the order using
+Let us remind you that paying for an order using the method
 [`PayOrderAndPayOutOnUser`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_PayOrderAndPayOutOnUser.htm)
-cash, creates debt for waiters.
-Previously, such debt was taken into account only at the main terminal.
-Now the debt is taken into account at all terminals at which such payment took place.
-Such a debt can only be repaid at the terminal on which it was generated (such payment took place).
+in cash creates a debt for the waiters.
+Previously, such debts were only accounted for at the main terminal.
+Now, debts are accounted for at all terminals where such payments occurred.
+Such debts can only be settled at the terminal where they were created (where such payments occurred).

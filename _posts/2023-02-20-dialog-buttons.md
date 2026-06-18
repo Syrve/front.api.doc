@@ -1,13 +1,14 @@
 ---
-title: Overriding text on standard dialog buttons
+title: Overriding Text on Standard Dialog Buttons
 layout: default
+tags: v8
 ---
 
-In API V8, it became possible to override the texts “Yes”, “No”, “OK”, “Cancel”, “Close”, “Retry”, “Continue” on standard dialog buttons.
+In the V8 API, it has become possible to override the texts "Yes", "No", "OK", "Cancel", "Close", "Retry", "Continue" on the buttons of standard dialogs.
 
-New optional parameters for button texts have been added to the methods for displaying standard dialogs.
-By default, the parameters do not need to be specified; the buttons will display default values.
-If you set parameters, the buttons will display the specified text.
+New optional button text parameters have been added to the methods for displaying standard dialogs.
+By default, parameters do not need to be specified; the default values will be displayed on the buttons.
+If parameters are specified, the given text will be displayed on the buttons.
 
 List of modified methods:
 

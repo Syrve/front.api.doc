@@ -1,69 +1,69 @@
 ---
-title: Products and orders returns from closed cash register shifts
+title: Return of Goods and Orders from Closed Cash Shifts
 layout: default
+tags: v8
 ---
 
-Now it is possible to return products or orders from closed cash register shifts not only from [UI SyrvePOS](https://en.syrve.help/articles/#!syrve-pos-8-5/product-return), but also from the V8 API.
+Now it is possible to return goods or orders from closed cash shifts not only from the [UI SyrveFront](https://en.syrve.help/articles/#!front-8-3/topic-38) but also from the API V8.
 
-In one of the [previous news]({{ site.baseurl }}/2023/03/09/past-orders.html)
-we talked about ways to receive orders from closed cash register shifts.
-Now, if necessary, you can adjust the list of dishes of such an order and return it by calling the method
+In one of the [previous news articles]({{ site.baseurl }}/2023/03/09/past-orders.html)
+we discussed ways to retrieve orders from closed cash shifts.
+Now, if necessary, you can adjust the list of dishes in such an order and return it by calling the method
 [`StornoPastOrder`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_StornoPastOrder.htm).
 
-If you need to return goods that are not tied to a specific order, you can use the method
+If you need to return goods not tied to a specific order, you can use the method
 [`StornoPastOrderItems`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_StornoPastOrderItems.htm),
-having previously generated a list of goods `items` to be returned.
+preparing a list of goods `items` to return.
 [`PastOrderItem.Price`](https://syrve.github.io/front.api.sdk/v8/html/P_Resto_Front_Api_Data_Orders_PastOrderItem_Price.htm) and
 [`PastOrderItem.SumWithoutDiscounts`](https://syrve.github.io/front.api.sdk/v8/html/P_Resto_Front_Api_Data_Orders_PastOrderItem_SumWithoutDiscounts.htm)
-are not used; they can be left blank when passed to a method.
+are not used and can be left empty when passed to the method.
 
-You can also specify from the API [dish size](https://syrve.github.io/front.api.sdk/v8/html/P_Resto_Front_Api_Data_Orders_PastOrderItem_ProductSize.htm), if sizes are supported by it.
+You can also specify the [size of the dish](https://syrve.github.io/front.api.sdk/v8/html/P_Resto_Front_Api_Data_Orders_PastOrderItem_ProductSize.htm) from the API if sizes are supported.
 Each of the passed `items` can be marked as a modifier or main dish
-([`PastOrderItem.IsMainDish`](https://syrve.github.io/front.api.sdk/v8/html/P_Resto_Front_Api_Data_Orders_PastOrderItem_IsMainDish.htm).
-Similar to the UI and without strict checks for compliance with the type of item from the card.
-But the modifier cannot be the first element of the list.
-Also, a dish marked with a modifier cannot have a size.
+([`PastOrderItem.IsMainDish`](https://syrve.github.io/front.api.sdk/v8/html/P_Resto_Front_Api_Data_Orders_PastOrderItem_IsMainDish.htm)).
+Similarly to the UI, there are no strict checks for compliance with the nomenclature type from the card.
+However, the first item in the list cannot be a modifier.
+Also, a dish marked as a modifier cannot have a size.
 Each [`PastOrderItem`](https://syrve.github.io/front.api.sdk/v8/html/T_Resto_Front_Api_Data_Orders_PastOrderItem.htm)
-must indicate the place of preparation and the type of place of preparation.
+must specify the place of preparation and the type of place of preparation.
 
-At the moment, a refund is only possible on the default fiscal registrar of the current terminal.
-The cash register shift must be open and there must be enough cash for cash returns.
+Currently, returns are only possible on the fiscal registrar of the current terminal by default.
+The cash shift on the FR must be open, and there must be enough cash for a cash return.
 
-The payment type for reversal can be obtained via
+The payment type for the return can be obtained through
 [`GetPaymentTypesToStornoPastOrderItems`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_GetPaymentTypesToStornoPastOrderItems.htm).
-You can also return [plugin payment type]({{ site.baseurl }}/v6/ru/PaymentProcessor.html)
-(with checkbox `canProcessPaymentReturnWithoutOrder` equal `true`, transferred to
-[`RegisterPaymentSystem`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_RegisterPaymentSystem.htm).
+You can also return using a [plugin payment type]({{ site.baseurl }}/v6/en/PaymentProcessor.html)
+(with the flag `canProcessPaymentReturnWithoutOrder` set to `true`, passed in
+[`RegisterPaymentSystem`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_RegisterPaymentSystem.htm)).
 
-The deletion type for reversal can be obtained via
+The removal type for the return can be obtained through
 [`GetRemovalTypesToStornoPastOrderItems`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_GetRemovalTypesToStornoPastOrderItems.htm).
-The type of deletion can be
+The removal type can be
 
 - without write-off
 ([`IRemovalType.WriteoffType`](https://syrve.github.io/front.api.sdk/v8/html/P_Resto_Front_Api_Data_Orders_IRemovalType_WriteoffType.htm)` == WriteoffType.None`)
 - with write-off
 ([`IRemovalType.WriteoffType`](https://syrve.github.io/front.api.sdk/v8/html/P_Resto_Front_Api_Data_Orders_IRemovalType_WriteoffType.htm)`.HasFlag(WriteoffType.Cafe`))
 
-When reversing with a write-off, the presence of the custom payment type "Return from customer" is checked.
+When returning with write-off, the presence of a configurable payment type "Return from Customer" is checked.
 
 The branch must belong to the current group and the branch must have a warehouse.
 
-The tax system is transferred only if it was received through
+The taxation system is passed only if it was obtained through
 [`GetTaxationSystemsToStornoPastOrderItems`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_GetTaxationSystemsToStornoPastOrderItems.htm).
 
-
-When reversing with a write-off, the right F_STRN (Return payment) is checked..
-When reversing without writing off, the right F_SWWOFF (Return payment on a check without returning to the warehouse) is checked..
+When returning with write-off, the right F_STRN (To process payment return) is checked.
+When returning without write-off, the right F_SWWOFF (To process payment return by check without return to warehouse) is checked.
 
 Examples:
 ```
 private void StornoPastOrder()
 {
     var pastOrder = PluginContext.Operations.GetPastOrders().First();
-    var paymentType = pastOrder.Payments.First();
+    var paymentType = pastOrder.Payments.First().PaymentType;
 
-    // rt.WriteoffType.HasFlag(WriteoffType.Cafe) - reversal with write-off
-    // rt.WriteoffType == WriteoffType.None - reversal without write-off
+    // rt.WriteoffType.HasFlag(WriteoffType.Cafe) - return with write-off
+    // rt.WriteoffType == WriteoffType.None - return without write-off
     var removalType = PluginContext.Operations.GetRemovalTypesToStornoPastOrderItems().First(rt => rt.WriteoffType.HasFlag(WriteoffType.Cafe));
     var section = pastOrder.RestaurantSection;
     var orderType = pastOrder.OrderType;
@@ -85,8 +85,8 @@ private void StornoProducts()
 {
     var paymentType = PluginContext.Operations.GetPaymentTypesToStornoPastOrderItems().First(pt => pt.Name.Contains("SampleApiPayment"));
 
-    // rt.WriteoffType.HasFlag(WriteoffType.Cafe) - reversal with write-off
-    // rt.WriteoffType == WriteoffType.None - reversal without write-off
+    // rt.WriteoffType.HasFlag(WriteoffType.Cafe) - return with write-off
+    // rt.WriteoffType == WriteoffType.None - return without write-off
     var removalType = PluginContext.Operations.GetRemovalTypesToStornoPastOrderItems().First(rt => rt.WriteoffType.HasFlag(WriteoffType.Cafe));
     var section = PluginContext.Operations.GetTerminalsGroupRestaurantSections(PluginContext.Operations.GetHostTerminalsGroup()).First();
     var orderType = PluginContext.Operations.GetOrderTypes().FirstOrDefault(ot => ot.OrderServiceType == OrderServiceTypes.Common);

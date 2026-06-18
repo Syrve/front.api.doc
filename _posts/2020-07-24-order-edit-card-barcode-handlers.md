@@ -1,24 +1,24 @@
 ---
-title: Added processing of cards and barcodes on the order editing screen
+title: Added Card and Barcode Processing on the Order Edit Screen
 layout: default
 ---
 
-Starting with V7Preview4, the plugin can handle card rolling or barcode scanning events on the order editing screen.
+Starting from V7Preview4, the plugin can handle card sliding or barcode scanning events on the order edit screen.
 This can be used, for example, for integration with an external loyalty system.
 
-Added two notifications to `PluginContext.Notifications`:
+Two notifications have been added to `PluginContext.Notifications`:
 
-* [`OrderEditCardSlided`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_INotificationService_OrderEditCardSlided.htm) — rolling card
+* [`OrderEditCardSlided`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_INotificationService_OrderEditCardSlided.htm) — card sliding
 * [`OrderEditBarcodeScanned`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_INotificationService_OrderEditBarcodeScanned.htm) — barcode scanning
 
-These notifications are triggered only directly on the order editing screen (without open pop-ups) and only when swiping a card or scanning a barcode that was not recognized by the built-in processors.
-Assigning a discount using a discount card registered in Syrve Office, adding a product to an order using a packaging barcode, and other similar operations work as before, but if the rolled card or scanned barcode is unknown to the Syrve POS application, then it’s the plugin’s turn.
-The handler registered by the plugin will receive a barcode or [card details](https://syrve.github.io/front.api.sdk/v7/html/T_Resto_Front_Api_Data_View_CardInputDialogResult.htm) and will have to report the result - whether the notification is considered processed.
-If the plugin says that the event has been processed, the process ends and handlers for other plugins will not be called.
-If a plugin doesn't know what a barcode or card it is, it should return `false` so that other plugins' handlers are called.
-If the event ultimately remains unprocessed, the user will receive a standard message stating that the swiped card or scanned barcode is unknown to the system.
+These notifications are triggered only on the order edit screen (without open pop-ups) and only when a card is slid or a barcode is scanned that has not been recognized by the built-in handlers.
+Applying a discount using a registered discount card in SyrveRms, adding a product to the order by packaging barcode, and other similar operations work as before, but if the slid card or scanned barcode is unknown to the SyrveFront application, it is the plugin's turn.
+The registered plugin handler will receive the barcode or [card data](https://syrve.github.io/front.api.sdk/v7/html/T_Resto_Front_Api_Data_View_CardInputDialogResult.htm) and must report the result — whether to consider the notification processed.
+If the plugin indicates that the event is processed, the process ends there, and handlers of other plugins will not be called.
+If the plugin does not know what the barcode or card is, it should return `false` so that handlers of other plugins are called.
+If the event ultimately remains unprocessed, the user will receive a standard message stating that the slid card or scanned barcode is unknown to the system.
 
-While the notification is being processed, a progress bar is shown on the screen.
-In addition to the barcode or card data, the plugin will receive the current order, local version [`IOperationService`](https://syrve.github.io/front.api.sdk/v7/html/T_Resto_Front_Api_IOperationService.htm) to edit the current order, as well as [`IViewManager`](https://syrve.github.io/front.api.sdk/v7/html/T_Resto_Front_Api_UI_IViewManager.htm) with the ability to show dialog boxes and [change text](https://syrve.github.io/front.api.sdk/v7/html/M_Resto_Front_Api_UI_IViewManager_ChangeProgressBarMessage.htm) on the progressbar.
+During the notification processing, a progress bar is displayed on the screen.
+In addition to the barcode or card data, the plugin will receive the current order, a local version of [`IOperationService`](https://syrve.github.io/front.api.sdk/v7/html/T_Resto_Front_Api_IOperationService.htm) for editing the current order, and [`IViewManager`](https://syrve.github.io/front.api.sdk/v7/html/T_Resto_Front_Api_UI_IViewManager.htm) with the ability to show dialog windows and [change text](https://syrve.github.io/front.api.sdk/v7/html/M_Resto_Front_Api_UI_IViewManager_ChangeProgressBarMessage.htm) on the progress bar.
 
-Examples of use have been added to SamplePlugin: `OrderEditScreen.AddProductByBarcode` and `OrderEditScreen.AddDiscountByCard`.
+Examples of usage have been added to SamplePlugin: `OrderEditScreen.AddProductByBarcode` and `OrderEditScreen.AddDiscountByCard`.

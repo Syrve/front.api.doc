@@ -1,9 +1,9 @@
 ---
-title: IsDefault property added to IPointOfSale - default fiscal register indicator
+title: The IsDefault Property Added to IPointOfSale - Default FR Indicator
 layout: default
 tags: v9preview3 v9
 ---
 
-The [`IsDefault`](https://syrve.github.io/front.api.sdk/v9/html/P_Resto_Front_Api_Data_Organization_IPointOfSale_IsDefault.htm) property has been added to [`IPointOfSale`](https://syrve.github.io/front.api.sdk/v9/html/T_Resto_Front_Api_Data_Organization_IPointOfSale.htm).
-This property reflects the "Default Fiscal Register" setting.
-This information is needed when working in the mode of splitting orders by Cooking Place Type.
+For [`IPointOfSale`](https://syrve.github.io/front.api.sdk/v9/html/T_Resto_Front_Api_Data_Organization_IPointOfSale.htm), the property [`IsDefault`](https://syrve.github.io/front.api.sdk/v9/html/P_Resto_Front_Api_Data_Organization_IPointOfSale_IsDefault.htm) has been added.
+This property reflects the "Default FR" setting.
+This information is needed when working in the order splitting mode by the Type of preparation place.

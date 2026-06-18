@@ -1,19 +1,19 @@
 ---
-title: Notifications about removing external payment from an order have been added to API V8
+title: Notifications about Deleting External Payment from Order Added to API V8
 layout: default
+tags: v8
 ---
 
-When trying to delete an external payment, the method is called [`OnPaymentDeleting`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IPaymentProcessor_OnPaymentDeleting.htm) on the corresponding [`IPaymentProcessor`](https://syrve.github.io/front.api.sdk/v8/html/T_Resto_Front_Api_IPaymentProcessor.htm).
+When attempting to delete an external payment, the method [`OnPaymentDeleting`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IPaymentProcessor_OnPaymentDeleting.htm) of the corresponding [`IPaymentProcessor`](https://syrve.github.io/front.api.sdk/v8/html/T_Resto_Front_Api_IPaymentProcessor.htm) is called.
 
-Some payment systems require payment to be made in an external system before the order is paid in Syrve, so there is a period of time when the payment has already been made in the external system, but not yet in Syrve.
-Previously, the user could delete such a payment without a trace, and since Syrve considered this payment unsettled, it was deleted without cancellation, which led to an erroneous extra transaction in the external system.
+Some payment systems require processing the payment in an external system before paying for the order in Syrve, which creates a time gap when the payment has already been processed in the external system, but not yet in Syrve. Previously, a user could delete such a payment without any trace, and since this payment was considered unprocessed in Syrve, it was deleted without cancellation, leading to erroneous extra transactions in the external system.
 
-Now the payment processor in the `OnPaymentDeleting` method can, at its discretion:
+Now, the payment processor in the `OnPaymentDeleting` method can, at its discretion:
 
-* do nothing - if the payment has not yet been made and does not require any action upon deletion,
-* cancel payment in an external system,
-* prohibit payment deletion in Syrve by generating one of the exceptions:
-    * [`PaymentActionCancelledException`](https://syrve.github.io/front.api.sdk/v8/html/T_Resto_Front_Api_Exceptions_PaymentActionCancelledException.htm) — canceling the deletion without additional messages (for example, if the plugin previously showed some question and the user chose to cancel),
-    * [`PaymentActionFailedException`](https://syrve.github.io/front.api.sdk/v8/html/T_Resto_Front_Api_Exceptions_PaymentActionFailedException.htm) — prohibition of deletion with display of an error message (for example, if it was not possible to cancel the payment in an external system).
+* do nothing — if the payment has not yet been processed and does not require any actions upon deletion,
+* cancel the payment in the external system,
+* prohibit the deletion of the payment in Syrve by generating one of the exceptions:
+    * [`PaymentActionCancelledException`](https://syrve.github.io/front.api.sdk/v8/html/T_Resto_Front_Api_Exceptions_PaymentActionCancelledException.htm) — cancellation of deletion without additional messages (for example, if the plugin previously showed a question and the user chose to cancel),
+    * [`PaymentActionFailedException`](https://syrve.github.io/front.api.sdk/v8/html/T_Resto_Front_Api_Exceptions_PaymentActionFailedException.htm) — prohibition of deletion with an error message displayed (for example, if it was not possible to cancel the payment in the external system).
 
-For now, this only works if you try to remove it from the payment screen. Calling the `OnPaymentDeleting` method when deleting a payment via the API ([`DeleteExternalPaymentItem`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_Editors_IEditSession_DeleteExternalPaymentItem.htm)) will be implemented later.
+Currently, this only works in the case of attempting to delete from the payment screen. The call to the `OnPaymentDeleting` method when deleting a payment via the API ([`DeleteExternalPaymentItem`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_Editors_IEditSession_DeleteExternalPaymentItem.htm)) will be implemented later.

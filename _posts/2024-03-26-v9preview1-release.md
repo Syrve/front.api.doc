@@ -4,8 +4,8 @@ layout: default
 tags: v9preview1
 ---
 
-An interim release [V9Preview1](https://www.nuget.org/packages/Resto.Front.Api.V9Preview1) has been released.
+The intermediate release [V9Preview1](https://www.nuget.org/packages/Resto.Front.Api.V9Preview1) is out.
 
-API version V9Preview1 will be supported in Syrve POS 8.8 - 9.0.
+The API version V9Preview1 will be supported in SyrveFront 8.8 - 9.0.
 
-More information about API versions [here]({{ site.baseurl }}/versioning.html).
+More details about API versions [here]({{ site.baseurl }}/versioning.html).

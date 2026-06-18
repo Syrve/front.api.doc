@@ -1,17 +1,19 @@
 ---
-title: Ability to add buttons to the delivery orders screen
+title: Ability to Add Buttons to the Delivery Orders Screen
 layout: default
 tags: v9preview4 v9
+
 ---
 
-In API V9Preview4, the ability to add buttons to the delivery orders screen appeared, through which plugins can display their own windows. 
+The API V9Preview4 has introduced the ability to add buttons to the delivery orders screen, allowing plugins to display their own windows.
 
-The [`AddButtonToDeliveriesScreen`](https://syrve.github.io/front.api.sdk/v9/html/M_Resto_Front_Api_IOperationService_AddButtonToDeliveriesScreen.htm) method was added with the following parameters:
+
+A method [`AddButtonToDeliveriesScreen`](https://syrve.github.io/front.api.sdk/v9/html/M_Resto_Front_Api_IOperationService_AddButtonToDeliveriesScreen.htm) has been added with the following parameters:
 
 * `string caption` — button title,
-* `bool isChecked` — whether the button is selected,
-* `bool isEnabled` — whether the button is available for clicking,
-* `Action<(IViewManager vm, (Guid , string , bool , string ) state)> callback` — click handler for the button, in which it is possible to display dialog windows and make changes,
+* `bool isChecked` — whether the button is checked,
+* `bool isEnabled` — whether the button is enabled for clicking,
+* `Action<(IViewManager vm, (Guid , string , bool , string ) state)> callback` — button click handler, where dialog windows can be displayed and changes can be made,
 * `iconGeometry` — icon in [Path Markup](https://docs.microsoft.com/en-us/dotnet/desktop/wpf/graphics-multimedia/path-markup-syntax?view=netframeworkdesktop-4.8) format (optional argument).
 
-The button click handler accepts an instance of [`IViewManager`](https://syrve.github.io/front.api.sdk/v9/html/T_Resto_Front_Api_UI_IViewManager.htm) for displaying windows, as well as the current state of the button - `(Guid buttonId, string caption, bool isChecked, string iconGeometry) state`.
+The button click handler takes an instance of [`IViewManager`](https://syrve.github.io/front.api.sdk/v9/html/T_Resto_Front_Api_UI_IViewManager.htm) for displaying windows, as well as the current state of the button - `(Guid buttonId, string caption, bool isChecked, string iconGeometry) state`.

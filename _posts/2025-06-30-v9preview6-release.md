@@ -1,11 +1,11 @@
 ---
-title: V9Preview6 version release
+title: Release of Version V9Preview6
 layout: default
 tags: v9preview6
 ---
 
-Intermediate release [V9Preview6](https://www.nuget.org/packages/Resto.Front.Api.V9Preview6) has been released.
+The intermediate release [V9Preview6](https://www.nuget.org/packages/Resto.Front.Api.V9Preview6) is out.
 
-API version V9Preview6 will be supported in Syrve POS 9.3 - 9.5.
+API version V9Preview6 will be supported in SyrveFront 9.3 - 9.5.
 
-More details about API versions [here]({{ site.baseurl }}/versioning.html).
+More about API versions [here]({{ site.baseurl }}/versioning.html).

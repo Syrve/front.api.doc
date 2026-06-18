@@ -1,0 +1,14 @@
+---
+title: Editing Discount Cards is Unlinked from Editing Clients
+layout: default
+---
+Starting from V6, clients ([`IClient`](https://syrve.github.io/front.api.sdk/v6/html/T_Resto_Front_Api_Data_Brd_IClient.htm)) and discount cards ([`IDiscountCard`](https://syrve.github.io/front.api.sdk/v6/html/T_Resto_Front_Api_Data_Orders_IDiscountCard.htm)) are created and edited separately. The owner's name ([`OwnerName`](https://syrve.github.io/front.api.sdk/v6/html/P_Resto_Front_Api_Data_Orders_IDiscountCard_OwnerName.htm)) is now available for discount cards.
+
+Clients and discount cards are reference lists of different types; transactional changes to discount cards within a [editing session](https://syrve.github.io/front.api.sdk/v6/html/T_Resto_Front_Api_Editors_IEditSession.htm) are not supported, so the simultaneous creation/editing of discount cards while creating/editing clients did not work correctly. Furthermore, small atomic methods provide more flexibility compared to bulky combinations. A discount card is an independent entity, not tied to a client, meaning you can create and use a discount card separately without using the client reference list, you can have a client separately, or you can use both together, linking them through the card number.
+
+Starting from V6, the method [`CreateClient`](https://syrve.github.io/front.api.sdk/v6/html/M_Resto_Front_Api_Editors_IEditSession_CreateClient.htm) creates only a client, the arguments for simultaneous creation of a discount card have been removed, and the method [`ChangeClientCardNumber`](https://syrve.github.io/front.api.sdk/v6/html/M_Resto_Front_Api_Editors_IEditSession_ChangeClientCardNumber.htm) changes the card number only for the client, with the arguments for simultaneous modification of the discount card removed.
+
+There are separate methods for working with discount cards:
+
+* [`CreateDiscountCard`](https://syrve.github.io/front.api.sdk/v6/html/M_Resto_Front_Api_IOperationService_CreateDiscountCard.htm) — creates a discount card with the specified number, owner's name, discount type, or price category. If another card with the same number already exists, an exception will be thrown. You can check for the existence of another card with the same number through [search](https://syrve.github.io/front.api.sdk/v6/html/M_Resto_Front_Api_IOperationService_SearchDiscountCardByNumber.htm).
+* [`UpdateDiscountCard`](https://syrve.github.io/front.api.sdk/v6/html/M_Resto_Front_Api_IOperationService_UpdateDiscountCard.htm) — updates the discount card with the specified id, allowing you to set new values for the card number, owner's name, discount type, or price category. To find out the card id, you need to either remember it at the time of creation (the result of calling `CreateDiscountCard`), or find it at any time by number ([`SearchDiscountCardByNumber`](https://syrve.github.io/front.api.sdk/v6/html/M_Resto_Front_Api_IOperationService_SearchDiscountCardByNumber.htm)).

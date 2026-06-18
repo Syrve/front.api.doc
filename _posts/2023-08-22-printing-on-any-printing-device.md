@@ -1,12 +1,13 @@
 ---
-title: Printing to a custom printer
+title: Printing on a Custom Printer
 layout: default
+tags: v8preview7 v8
 ---
 
-A new method has been added to the V8Preview7 API [`GetPrintingDeviceInfos`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_GetPrintingDeviceInfos.htm), which returns a list of objects with an interface [`PrintingDeviceInfo`](https://syrve.github.io/front.api.sdk/v8/html/T_Resto_Front_Api_Data_Device_IPrintingDeviceInfo.htm).
+In the V8Preview7 API, a new method [`GetPrintingDeviceInfos`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_GetPrintingDeviceInfos.htm) has been added, which returns a list of objects with the interface [`PrintingDeviceInfo`](https://syrve.github.io/front.api.sdk/v8/html/T_Resto_Front_Api_Data_Device_IPrintingDeviceInfo.htm).
 
-This interface stores two fields: [`Id`](https://syrve.github.io/front.api.sdk/v8/html/P_Resto_Front_Api_Data_Common_IEntity_Id.htm) - unique device ID for printing and [`FriendlyName`](https://syrve.github.io/front.api.sdk/v8/html/P_Resto_Front_Api_Data_Device_IPrintingDeviceInfo_FriendlyName.htm) - set in Syrve Office in Administration => Equipment Settings. [`FriendlyName`](https://syrve.github.io/front.api.sdk/v8/html/P_Resto_Front_Api_Data_Device_IPrintingDeviceInfo_FriendlyName.htm) created for the convenience of the plugin developer, so that it is easy to determine which printing device is being worked with.
+This interface contains two fields: [`Id`](https://syrve.github.io/front.api.sdk/v8/html/P_Resto_Front_Api_Data_Common_IEntity_Id.htm) - a unique Id for the printing device and [`FriendlyName`](https://syrve.github.io/front.api.sdk/v8/html/P_Resto_Front_Api_Data_Device_IPrintingDeviceInfo_FriendlyName.htm) - set in Syrve Office under Administration => Equipment Setup. The [`FriendlyName`](https://syrve.github.io/front.api.sdk/v8/html/P_Resto_Front_Api_Data_Device_IPrintingDeviceInfo_FriendlyName.htm) is created for the convenience of plugin developers, making it easy to identify which printing device is being worked with.
 
-List of devices returned [`GetPrintingDeviceInfos`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_GetPrintingDeviceInfos.htm), it may contain not only printers, but also fiscal recorders with printing capabilities. This list may include devices not only from the current restaurant group, but also from others, and those that have not been defined for any specific group.
+The list of devices returned by [`GetPrintingDeviceInfos`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_GetPrintingDeviceInfos.htm) can include not only printers but also fiscal registrars that have printing capabilities. This list may contain devices not only from the current restaurant group but also from others, as well as those that have not been assigned to any specific group.
 
-Printing a document on any of these printers is possible using the method [`Print `](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_Print.htm).
+Printing a document on any of these printers is possible using the method [`Print`](https://syrve.github.io/front.api.sdk/v8/html/M_Resto_Front_Api_IOperationService_Print.htm).

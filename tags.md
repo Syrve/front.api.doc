@@ -1,7 +1,6 @@
 ---
-title: Tags cloud
+title: Tag Cloud
 layout: default
-order: 4
 ---
 <ul>
 

@@ -1,14 +1,14 @@
 ---
-title: It is now possible to add and delete payments fiscalized at an external cash register
+title: The ability to add and delete payments fiscalized on an external cash register has been introduced
 layout: default
 ---
 
-In V7Preview4 it became possible to work with payments fiscalized at an external cash register. They are relevant when prepayment is accepted on the site, and the fiscal receipt is printed on the site’s cloud printer. When making such a payment, all transactions corresponding to the external fiscal payment will be created in Syrve POS, but no fiscal receipt will be printed, because the receipt had already been printed previously at the external cash register.
+In V7Preview4, it became possible to work with payments fiscalized on an external cash register. They are relevant when prepayment is accepted on the website, and the fiscal receipt is printed on the website's cloud printer. When such a payment is processed in SyrveFront, all transactions corresponding to the external fiscal payment will be created, but no fiscal receipt will be printed, as the receipt has already been printed earlier on the external cash register.
 
-#### Methods added:
+#### Added methods:
 
-- [`AddExternalFiscalizedPaymentItem`](https://syrve.github.io/front.api.sdk/v7/html/Overload_Resto_Front_Api_Editors_IEditSession_AddExternalFiscalizedPaymentItem.htm) — adds payment fiscalized at the external checkout to the order
-- [`DeleteExternalFiscalizedPaymentItem`](https://syrve.github.io/front.api.sdk/v7/html/M_Resto_Front_Api_Editors_IEditSession_DeleteExternalFiscalizedPaymentItem.htm) — removes such payment from the order
+- [`AddExternalFiscalizedPaymentItem`](https://syrve.github.io/front.api.sdk/v7/html/Overload_Resto_Front_Api_Editors_IEditSession_AddExternalFiscalizedPaymentItem.htm) — adds a payment fiscalized on an external cash register to the order
+- [`DeleteExternalFiscalizedPaymentItem`](https://syrve.github.io/front.api.sdk/v7/html/M_Resto_Front_Api_Editors_IEditSession_DeleteExternalFiscalizedPaymentItem.htm) — removes such a payment from the order
 
 #### Example
 ```cs
@@ -17,8 +17,8 @@ var paymentType = PluginContext.Operations.GetPaymentTypes().Last(x => x.Kind ==
 var additionalData = new CardPaymentItemAdditionalData { CardNumber = "123456" };
 var credentials = PluginContext.Operations.GetCredentials();
 var paymentItem = PluginContext.Operations.AddExternalFiscalizedPaymentItem(50, additionalData, paymentType, order, credentials);
-// To turn such a payment into an advance payment with immediate creation of the corresponding transactions on Syrve POS,
-// you can call the method IOperationService.ProcessPrepay
+// To convert such a payment into a prepayment with immediate creation of corresponding transactions on SyrveFront,
+// you can call the IOperationService.ProcessPrepay method
 order = PluginContext.Operations.GetOrderById(order.Id);
 PluginContext.Operations.ProcessPrepay(credentials, order, paymentItem);
 ```

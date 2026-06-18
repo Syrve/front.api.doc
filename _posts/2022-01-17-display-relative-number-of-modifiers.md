@@ -1,11 +1,11 @@
 ---
-title: Showing relative number of modifiers
+title: Display of Relative Number of Modifiers
 layout: default
 ---
 
-In API V7 for a restaurant, it became possible to customize the way the number of group modifiers for a dish is displayed.
-New property added [`bool IRestaurant.DisplayRelativeNumberOfModifiers`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_Data_Organization_IRestaurant_DisplayRelativeNumberOfModifiers.htm), indicating that in the case of `false` the quantity of the dish modifier should be displayed as an absolute quantity (as was previously), and in the case of `true` as the difference between the absolute quantity of the modifier and its default quantity.
+In the V7 API for restaurants, the ability to configure the display of the number of group modifiers for a dish has been introduced.
+A new property [`bool IRestaurant.DisplayRelativeNumberOfModifiers`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_Data_Organization_IRestaurant_DisplayRelativeNumberOfModifiers.htm) has been added, indicating that if `false`, the number of dish modifiers should be displayed as an absolute number (as it was before), and if `true`, as the difference between the absolute number of the modifier and its default quantity.
 
-This setting affects the display of modifiers on the screens for editing an order, a closed order, a list of deliveries, a list of orders, CDS and in service receipts.
+This setting affects the display of modifiers on the order editing screens, closed orders, delivery lists, order lists, KDS, and in service checks.
 
-(for more details [Showing relative number of modifiers]({{ site.baseurl }}/v7/en/DisplayRelativeNumberOfModifiers.html)).
+(for more details see [Display of Relative Number of Modifiers]({{ site.baseurl }}/v7/en/DisplayRelativeNumberOfModifiers.html)).

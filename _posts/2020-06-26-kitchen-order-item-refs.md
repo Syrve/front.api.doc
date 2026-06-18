@@ -1,10 +1,12 @@
 ---
-title: Added the ability to compare dishes from regular and kitchen orders
+title: Added the ability to match dishes of regular and kitchen orders
 layout: default
 ---
 
-In V7Preview4, for dishes and modifiers in a kitchen order, links to the corresponding dishes and modifiers in the original order have been added.
+In V7Preview4, links to the corresponding dishes and modifiers in the original order have been added for dishes and modifiers in the kitchen order.
 
-* [`IKitchenOrderCookingItem.BaseOrderItemId`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_Data_Kitchen_IKitchenOrderCookingItem_BaseOrderItemId.htm) — corresponds [`IOrderCookingItem.Id`](https://syrve.github.io/front.api.sdk/v7/html/T_Resto_Front_Api_Data_Orders_IOrderCookingItem.htm),
-* [`IKitchenOrderModifierItem.BaseOrderModifierId`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_Data_Kitchen_IKitchenOrderModifierItem_BaseOrderModifierId.htm) — corresponds [`IOrderModifierItem.Id`](https://syrve.github.io/front.api.sdk/v7/html/T_Resto_Front_Api_Data_Orders_IOrderModifierItem.htm),
-* [`IKitchenOrder.BaseOrderId`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_Data_Kitchen_IKitchenOrder_BaseOrderId.htm) — corresponds [`IOrder.Id`](https://syrve.github.io/front.api.sdk/v7/html/T_Resto_Front_Api_Data_Orders_IOrder.htm). 
+* [`IKitchenOrderCookingItem.BaseOrderItemId`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_Data_Kitchen_IKitchenOrderCookingItem_BaseOrderItemId.htm) — corresponds to [`IOrderCookingItem.Id`](https://syrve.github.io/front.api.sdk/v7/html/T_Resto_Front_Api_Data_Orders_IOrderCookingItem.htm),
+* [`IKitchenOrderModifierItem.BaseOrderModifierId`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_Data_Kitchen_IKitchenOrderModifierItem_BaseOrderModifierId.htm) — corresponds to [`IOrderModifierItem.Id`](https://syrve.github.io/front.api.sdk/v7/html/T_Resto_Front_Api_Data_Orders_IOrderModifierItem.htm),
+* [`IKitchenOrder.BaseOrderId`](https://syrve.github.io/front.api.sdk/v7/html/P_Resto_Front_Api_Data_Kitchen_IKitchenOrder_BaseOrderId.htm) — corresponds to [`IOrder.Id`](https://syrve.github.io/front.api.sdk/v7/html/T_Resto_Front_Api_Data_Orders_IOrder.htm).
+
+Initially, the text of this news mistakenly indicated that the improvement was included in V7Preview3. In fact, version V7Preview3 has already been released along with SyrveRms 7.3, and the improvement will be available in version V7Preview4, which will be released with SyrveRms 7.4. To ensure that those wishing to use this improvement do not have to wait until October, the improvement has been backported to [V7Preview3](https://www.nuget.org/packages/Resto.Front.Api.V7Preview3/7.4.2015-alpha) in the pre-release of SyrveRms 7.4.2. When using this improvement in V7Preview3, it is important to consider the specifics of preview versions — if a plugin running under V7Preview3 uses fields added in 7.4.2, this plugin may only work with SyrveFront 7.4.2 and newer; these fields are not implemented in older versions of SyrveFront. In other cases, a plugin running under V7Preview3 is *most likely* compatible with SyrveFront 7.3 and newer. You can find out the version of the SyrveFront application using the method [`PluginContext.Integration.GetApplicationVersion()`](https://syrve.github.io/front.api.sdk/v7/html/M_Resto_Front_Api_IPluginIntegrationService_GetApplicationVersion.htm). More details about versions can be found [here](https://syrve.github.io/front.api.doc/versioning.html).

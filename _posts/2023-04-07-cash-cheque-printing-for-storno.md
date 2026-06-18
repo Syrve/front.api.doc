@@ -1,11 +1,12 @@
 ---
-title: CashChequePrinting on reversal
+title: CashChequePrinting on Cancellation
 layout: default
+tags: v8
 ---
 
-Notification about printing a receipt upon payment
+Notification of cheque printing upon payment
 [`CashChequePrinting`](https://syrve.github.io/front.api.sdk/v8/html/P_Resto_Front_Api_INotificationService_CashChequePrinting.htm),
-allowing you to expand the markup of the receipt in the header and footer, starting from version SyrvePOS 8.5.1 it will also be generated when canceling (returning) an order.
+which allows extending the cheque layout in the header and footer, starting from version SyrveFront 8.5.1, will also be generated upon cancellation (refund) of an order.
 
 Example:
 ```
@@ -26,7 +27,7 @@ public sealed class CashChequePrintingHandler : IDisposable
         var message = order.Status == OrderStatus.Closed
             ? $"Order #{order.Number} storno."
             : $"Order #{order.Number} pay.";
-        
+
         return new CashCheque
         {
             BeforeCheque = new XElement(Tags.Center, message),

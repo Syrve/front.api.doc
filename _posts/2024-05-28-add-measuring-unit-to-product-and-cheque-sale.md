@@ -1,16 +1,16 @@
 ---
-title: Extended data on units of measurement in Product and ChequeSale
+title: Extended Data on Measurement Units in Product and ChequeSale
 layout: default
 tags: v9preview2 v9
 
 ---
 
-In the V9Preview2 API, the [`IProduct`](https://syrve.github.io/front.api.sdk/v9/html/T_Resto_Front_Api_Data_Assortment_IProduct.htm) 
-, the `MeasuringUnitName` property has been replaced with the [`MeasuringUnit`](https://syrve.github.io/front.api.sdk/v9/html/P_Resto_Front_Api_Data_Assortment_IProduct_MeasuringUnit.htm) 
-of type [`IMeasuringUnit`](https://syrve.github.io/front.api.sdk/v9/html/T_Resto_Front_Api_Data_Assortment_IMeasuringUnit.htm), 
+In the API V9Preview2, in the interface [`IProduct`](https://syrve.github.io/front.api.sdk/v9/html/T_Resto_Front_Api_Data_Assortment_IProduct.htm),
+the property `MeasuringUnitName` has been replaced with [`MeasuringUnit`](https://syrve.github.io/front.api.sdk/v9/html/P_Resto_Front_Api_Data_Assortment_IProduct_MeasuringUnit.htm)
+of type [`IMeasuringUnit`](https://syrve.github.io/front.api.sdk/v9/html/T_Resto_Front_Api_Data_Assortment_IMeasuringUnit.htm),
 which stores more information.
 
-The [`ChequeSale`](https://syrve.github.io/front.api.sdk/v9/html/T_Resto_Front_Api_Data_Device_Tasks_ChequeSale.htm)
-has been added the property [`MeasuringUnit`](https://syrve.github.io/front.api.sdk/v9/html/P_Resto_Front_Api_Data_Device_Tasks_ChequeSale_MeasuringUnit.htm) 
-of type [`MeasuringUnitInfo`](https://syrve.github.io/front.api.sdk/v9/html/T_Resto_Front_Api_Data_Device_Tasks_MeasuringUnitInfo.htm). 
-This property can be modified by plugins and therefore does not have an `Id` field to avoid confusion and not associate it with the actual `MeasureUnit`.
+In the class [`ChequeSale`](https://syrve.github.io/front.api.sdk/v9/html/T_Resto_Front_Api_Data_Device_Tasks_ChequeSale.htm),
+a property [`MeasuringUnit`](https://syrve.github.io/front.api.sdk/v9/html/P_Resto_Front_Api_Data_Device_Tasks_ChequeSale_MeasuringUnit.htm)
+of type [`MeasuringUnitInfo`](https://syrve.github.io/front.api.sdk/v9/html/T_Resto_Front_Api_Data_Device_Tasks_MeasuringUnitInfo.htm) has been added.
+This property can be modified by plugins and therefore does not have an `Id` field to avoid confusion and not to link it with the actual `MeasureUnit`.
